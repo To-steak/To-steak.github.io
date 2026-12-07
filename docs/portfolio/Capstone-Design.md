@@ -172,6 +172,14 @@ text = Regex.Replace(text, pattern, string.Empty);
 
 ### 행동: 자동 테스트와 부하 테스트로 측정
 
+::: info 측정 환경
+LLM(Ollama, DeepSeek R1), FastAPI 서버, Unity 클라이언트를 모두 로컬 PC 한 대에서 실행했습니다.
+
+- CPU: 12th Gen Intel(R) Core(TM) i5-12600KF
+- GPU: NVIDIA GeForce RTX 3060 Ti
+- RAM: 16GB DDR4
+:::
+
 #### 게임 안 자동 테스트
 
 LLM 응답 시간과 요청 전후 FPS를 자동으로 측정하는 테스트 스크립트를 만들었습니다. 응답 기준은 0.5초, FPS 기준은 55로 두었습니다.

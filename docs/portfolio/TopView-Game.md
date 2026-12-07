@@ -14,6 +14,7 @@ outline: [2, 3]
 - **GitHub 저장소**: <https://github.com/To-steak/TopView-Game>
 - **다운로드**: <https://github.com/To-steak/TopView-Game/releases>
 - **개발 기간**: 2026. 10. 30 ~ 2026. 11. 18 (**약 20일**)
+- **기준 버전**: [v1.0.1](https://github.com/To-steak/TopView-Game/releases/tag/v1.0.1) ([`0782d62f`](https://github.com/To-steak/TopView-Game/tree/0782d62ffb3b00f692b384a90980272c332595ac))
 :::
 
 ## 개요
