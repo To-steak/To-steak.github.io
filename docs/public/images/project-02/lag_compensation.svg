@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 330" width="820" height="330" font-family="Pretendard, 'Noto Sans KR', 'Malgun Gothic', sans-serif">
+  <defs>
+    <marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#191919"/></marker>
+  </defs>
+  <rect width="820" height="330" fill="#fff"/>
+  <text x="30" y="34" font-size="18" font-weight="700" fill="#191919">쏜 사람이 보던 시점으로 적을 되감아 판정</text>
+  <text x="30" y="56" font-size="13" fill="#666">원격 적은 5틱(100ms) 뒤에서 보간해 그리므로, 화면 속 적은 서버보다 과거에 있습니다.</text>
+
+  <!-- rewind arrow -->
+  <line x1="716" y1="118" x2="186" y2="118" stroke="#191919" stroke-width="1.8" marker-end="url(#k)"/>
+  <text x="450" y="108" font-size="13" fill="#191919" text-anchor="middle" font-weight="700">serverTick − ViewTick 만큼 되감기 <tspan font-weight="400" fill="#666">(최대 25틱 = 500ms)</tspan></text>
+
+  <!-- axis -->
+  <line x1="80" y1="190" x2="760" y2="190" stroke="#999" stroke-width="1.5"/>
+  <g fill="#bbb">
+    <circle cx="120" cy="190" r="5"/><circle cx="220" cy="190" r="5"/><circle cx="320" cy="190" r="5"/>
+    <circle cx="420" cy="190" r="5"/><circle cx="520" cy="190" r="5"/><circle cx="620" cy="190" r="5"/>
+  </g>
+  <g font-size="12" fill="#666" text-anchor="middle">
+    <text x="120" y="214">T−6</text><text x="220" y="214">T−5</text><text x="320" y="214">T−4</text>
+    <text x="420" y="214">T−3</text><text x="520" y="214">T−2</text><text x="620" y="214">T−1</text>
+    <text x="720" y="214" font-weight="700" fill="#191919">T (발사 처리)</text>
+  </g>
+
+  <!-- interpolation bracket -->
+  <path d="M120,232 v6 h100 v-6" fill="none" stroke="#008a17" stroke-width="1.5"/>
+  <text x="170" y="254" font-size="11.5" fill="#008a17" text-anchor="middle">두 틱 사이 보간</text>
+
+  <!-- markers -->
+  <circle cx="180" cy="190" r="9" fill="#008a17" stroke="#fff" stroke-width="2"/>
+  <text x="180" y="168" font-size="12.5" fill="#191919" text-anchor="middle"><tspan fill="#008a17" font-weight="700">●</tspan> 쏜 사람 화면의 적 (ViewTick, 소수)</text>
+  <circle cx="720" cy="190" r="9" fill="#ec4647" stroke="#fff" stroke-width="2"/>
+  <text x="720" y="168" font-size="12.5" fill="#191919" text-anchor="middle"><tspan fill="#ec4647" font-weight="700">●</tspan> 서버의 현재 적</text>
+
+  <!-- history band -->
+  <rect x="80" y="270" width="680" height="30" rx="6" fill="#f4f4f4" stroke="#ccc"/>
+  <text x="420" y="290" font-size="12.5" fill="#191919" text-anchor="middle"><tspan font-weight="700">RewindTarget.History</tspan> — 적의 발밑 위치를 매 틱 기록 (64틱, 1.28초)</text>
+  <text x="30" y="322" font-size="11.5" fill="#888">지형은 현재 상태로 레이캐스트하고, 그보다 가까운 적만 되감은 위치의 캡슐과 탄 선분의 최근접 거리로 판정합니다.</text>
+</svg>

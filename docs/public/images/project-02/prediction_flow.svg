@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 380" width="820" height="380" font-family="Pretendard, 'Noto Sans KR', 'Malgun Gothic', sans-serif">
+  <defs>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#257de0"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker>
+  </defs>
+  <rect width="820" height="380" fill="#fff"/>
+  <text x="30" y="34" font-size="18" font-weight="700" fill="#191919">클라이언트 예측과 재조정</text>
+
+  <!-- lanes -->
+  <text x="30" y="145" font-size="13" font-weight="700" fill="#257de0">클라이언트</text>
+  <text x="30" y="305" font-size="13" font-weight="700" fill="#f47230">서버</text>
+  <line x1="100" y1="140" x2="790" y2="140" stroke="#ddd" stroke-width="2"/>
+  <line x1="100" y1="300" x2="790" y2="300" stroke="#ddd" stroke-width="2"/>
+
+  <!-- reconcile arc -->
+  <path d="M580,124 C580,66 140,66 140,122" fill="none" stroke="#c0392b" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#r)"/>
+  <text x="360" y="76" font-size="12.5" fill="#c0392b" text-anchor="middle" font-weight="700">① 어긋나면 서버의 틱 101 상태로 되돌림</text>
+
+  <!-- client boxes -->
+  <g font-size="12" text-anchor="middle" fill="#191919">
+    <rect x="105" y="126" width="70" height="28" rx="6" fill="#e9f2fc" stroke="#257de0"/><text x="140" y="145">예측 101</text>
+    <rect x="215" y="126" width="70" height="28" rx="6" fill="#e9f2fc" stroke="#257de0"/><text x="250" y="145">예측 102</text>
+    <rect x="325" y="126" width="70" height="28" rx="6" fill="#e9f2fc" stroke="#257de0"/><text x="360" y="145">예측 103</text>
+    <rect x="435" y="126" width="70" height="28" rx="6" fill="#e9f2fc" stroke="#257de0"/><text x="470" y="145">예측 104</text>
+    <rect x="535" y="126" width="90" height="28" rx="6" fill="#fff" stroke="#c0392b" stroke-width="1.8"/><text x="580" y="145" font-weight="700">105: 비교</text>
+    <rect x="655" y="126" width="70" height="28" rx="6" fill="#e9f2fc" stroke="#257de0"/><text x="690" y="145">예측 106</text>
+  </g>
+
+  <!-- replay arrows -->
+  <g stroke="#c0392b" stroke-width="1.8" marker-end="url(#r)">
+    <line x1="177" y1="140" x2="212" y2="140"/>
+    <line x1="287" y1="140" x2="322" y2="140"/>
+    <line x1="397" y1="140" x2="432" y2="140"/>
+  </g>
+  <text x="185" y="180" font-size="12.5" fill="#c0392b" font-weight="700">② 저장된 입력으로 102~104 다시 계산</text>
+
+  <!-- server box -->
+  <rect x="255" y="286" width="90" height="28" rx="6" fill="#fdeee6" stroke="#f47230"/>
+  <text x="300" y="305" font-size="12" text-anchor="middle" fill="#191919">판정 101</text>
+
+  <!-- network arrows -->
+  <line x1="145" y1="156" x2="290" y2="283" stroke="#257de0" stroke-width="1.6" marker-end="url(#b)"/>
+  <text x="196" y="246" font-size="12" fill="#257de0" text-anchor="end">입력 101 전송</text>
+  <line x1="310" y1="283" x2="575" y2="157" stroke="#f47230" stroke-width="1.6" marker-end="url(#o)"/>
+  <text x="470" y="236" font-size="12" fill="#f47230">서버 상태 101 도착 (RTT 뒤)</text>
+
+  <text x="30" y="352" font-size="12.5" fill="#666">클라이언트는 서버와 같은 함수(PlayerStepUtil.Step)로 먼저 움직이고, 입력·결과를 틱 번호로 저장합니다(1024틱).</text>
+  <text x="30" y="370" font-size="12.5" fill="#666">서버 상태가 오면 같은 틱의 예측과 비교해, 임계값을 넘었을 때만 ①②를 수행합니다.</text>
+</svg>
