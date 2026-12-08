@@ -9,7 +9,7 @@ outline: [2, 3]
 ![Project 02 썸네일](/images/project-02/thumbnail.jpg)
 
 ::: tip 프로젝트 정보
-4인 협동 PvE TPS를 목표로 혼자 설계하고 구현한 멀티플레이 게임입니다.
+4인 협동 PvE TPS를 목표로 혼자 설계하고 Claude와 구현한 멀티플레이 게임입니다.
 
 - **GitHub 저장소**: <https://github.com/To-steak/project_02>
 - **인원**: 1인
